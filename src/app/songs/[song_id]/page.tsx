@@ -5,15 +5,17 @@ import { CompleteSong } from '@/lib/types'
 import { CldImage } from 'next-cloudinary'
 import Image from 'next/image'
 import Link from 'next/link'
+import { useParams } from 'next/navigation'
 import { useEffect, useState } from 'react'
 import { Toaster, toast } from 'sonner'
 
-export default function SongLink({ params }: { params: { song_id: number } }) {
+export default function SongLink() {
+  const params = useParams<{ song_id: string }>()
   const [songId, setSongId] = useState<number>()
   const [song, setSong] = useState<CompleteSong>()
 
   useEffect(() => {
-    setSongId(params.song_id)
+    setSongId(Number(params.song_id))
   }, [params.song_id])
 
   useEffect(() => {
